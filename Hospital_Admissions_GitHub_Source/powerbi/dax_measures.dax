@@ -1,0 +1,128 @@
+// ============================================================================
+// Power BI DAX Measures Library
+// Hospital Admissions & Bed Occupancy Dashboard
+// Create a dedicated Measures table (e.g., "_Measures") and paste each measure.
+// ============================================================================
+
+// --- 1. Volume & Edge-Case Measures (FACT_ADMISSIONS) ---
+
+Total Admissions =
+COUNTROWS(FACT_ADMISSIONS)
+
+Completed Discharges =
+CALCULATE(
+    COUNTROWS(FACT_ADMISSIONS),
+    FACT_ADMISSIONS[is_discharged] = 1
+)
+
+Active Open Stays =
+CALCULATE(
+    COUNTROWS(FACT_ADMISSIONS),
+    FACT_ADMISSIONS[is_active_stay] = 1
+)
+
+Same-Day Discharges =
+CALCULATE(
+    COUNTROWS(FACT_ADMISSIONS),
+    FACT_ADMISSIONS[is_same_day_discharge] = 1
+)
+
+Same-Day Discharge Rate % =
+DIVIDE([Same-Day Discharges], [Completed Discharges], 0)
+
+Overlap-Adjusted Stays =
+CALCULATE(
+    COUNTROWS(FACT_ADMISSIONS),
+    FACT_ADMISSIONS[has_patient_overlap_flag] = 1
+)
+
+// --- 2. Length of Stay (ALOS) Measures ---
+
+ALOS (Exact Days) =
+CALCULATE(
+    AVERAGE(FACT_ADMISSIONS[los_days_exact]),
+    FACT_ADMISSIONS[is_discharged] = 1
+)
+
+ALOS (Exact Days - By Discharge Date) =
+CALCULATE(
+    AVERAGE(FACT_ADMISSIONS[los_days_exact]),
+    FACT_ADMISSIONS[is_discharged] = 1,
+    USERELATIONSHIP(FACT_ADMISSIONS[discharge_date_key], DIM_DATE[date_key])
+)
+
+ALOS (Calendar Nights) =
+CALCULATE(
+    AVERAGE(FACT_ADMISSIONS[los_calendar_nights]),
+    FACT_ADMISSIONS[is_discharged] = 1
+)
+
+ALOS (Hours) =
+CALCULATE(
+    AVERAGE(FACT_ADMISSIONS[los_hours]),
+    FACT_ADMISSIONS[is_discharged] = 1
+)
+
+// --- 3. Bed Occupancy & Peak-Load Measures (FACT_DAILY_OCCUPANCY) ---
+
+Occupied Bed-Nights =
+SUM(FACT_DAILY_OCCUPANCY[midnight_occupied_beds])
+
+Available Bed-Days =
+SUM(FACT_DAILY_OCCUPANCY[available_beds])
+
+Bed Occupancy % =
+DIVIDE([Occupied Bed-Nights], [Available Bed-Days], 0)
+
+Target Occupancy % =
+AVERAGE(DIM_DEPARTMENT[target_occupancy_pct]) / 100
+
+Occupancy Variance vs Target =
+[Bed Occupancy %] - [Target Occupancy %]
+
+Same-Day Visits (2025 Daily) =
+SUM(FACT_DAILY_OCCUPANCY[same_day_visits])
+
+Peak-Load Dept-Day Events =
+CALCULATE(
+    COUNTROWS(FACT_DAILY_OCCUPANCY),
+    FACT_DAILY_OCCUPANCY[is_peak_load_day] = 1
+)
+
+Hospital Peak-Load Days (>=90%) =
+COUNTROWS(
+    FILTER(
+        VALUES(DIM_DATE[full_date]),
+        [Bed Occupancy %] >= 0.90
+    )
+)
+
+Peak Daily Occupancy % =
+MAXX(
+    VALUES(DIM_DATE[full_date]),
+    [Bed Occupancy %]
+)
+
+Peak-Load Date =
+VAR TopDayTable =
+    TOPN(
+        1,
+        VALUES(DIM_DATE[full_date]),
+        [Bed Occupancy %], DESC,
+        DIM_DATE[full_date], ASC
+    )
+RETURN
+    MAXX(TopDayTable, DIM_DATE[full_date])
+
+Capacity Status =
+SWITCH(
+    TRUE(),
+    [Bed Occupancy %] >= 0.90, "Peak Surge (>=90%)",
+    [Bed Occupancy %] >= 0.85, "Near Capacity (85-90%)",
+    "Normal (<85%)"
+)
+
+// --- 4. Data Quality Audit Measure ---
+
+Quarantined DQ Records =
+COUNTROWS(STG_ADMISSIONS_DQ_EXCEPTIONS)

@@ -1,0 +1,39 @@
+{
+  "pipeline_metrics": {
+    "raw_row_count": 13539,
+    "exact_duplicate_admission_ids_removed": 19,
+    "non_iso_date_strings_parsed": 3248,
+    "department_labels_standardized": 485,
+    "invalid_date_rows_quarantined": 5,
+    "inverted_negative_los_quarantined": 10,
+    "missing_discharge_anomaly_quarantined": 17,
+    "valid_active_open_stays": 128,
+    "same_day_discharges": 2652,
+    "patient_overlap_transfer_adjusted": 11,
+    "patient_overlap_duplicates_quarantined": 9,
+    "clean_fact_admissions_rows": 13479,
+    "total_quarantined_rows": 60,
+    "distinct_patients": 5068,
+    "daily_occupancy_rows": 2190
+  },
+  "dq_rule_breakdown": {
+    "DUPLICATE_ADMISSION_ID": 19,
+    "MISSING_DISCHARGE_FOR_CLOSED_STAY": 17,
+    "NEGATIVE_LOS_INVERTED_DATES": 10,
+    "PATIENT_OVERLAP_DUPLICATE": 9,
+    "INVALID_DISCHARGE_DATE": 5
+  },
+  "kpi_overview": {
+    "total_cleaned_admissions": 13479,
+    "completed_discharges": 13351,
+    "active_open_stays": 128,
+    "same_day_discharges": 2652,
+    "same_day_discharge_rate_pct": 19.86,
+    "overall_alos_exact_days": 2.9703,
+    "overall_alos_calendar_nights": 2.9456,
+    "overall_weighted_occupancy_pct": 68.52,
+    "dept_peak_load_day_instances": 307,
+    "hospital_peak_days_ge_90_pct": 9,
+    "max_hospital_occupancy_pct": 97.42
+  }
+}

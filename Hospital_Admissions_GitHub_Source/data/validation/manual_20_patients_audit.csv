@@ -1,0 +1,24 @@
+patient_id,admission_id,expected_disposition,expected_los_hours,expected_los_days_exact,expected_los_nights,expected_billable_days,expected_same_day,expected_active,expected_overlap_flag,scenario,actual_disposition,actual_los_hours,actual_los_days_exact,actual_los_nights,actual_billable_days,verification_status
+P9001,ADM9001,KEPT,78.0,3.25,3.0,3.0,0.0,0.0,0.0,Standard multi-day stay (3d 6h),KEPT,78.0,3.25,3.0,3.0,PASS
+P9002,ADM9002,KEPT,120.0,5.0,5.0,5.0,0.0,0.0,0.0,Exact integer multi-day stay (5.0d),KEPT,120.0,5.0,5.0,5.0,PASS
+P9003,ADM9003,KEPT,60.0,2.5,3.0,3.0,0.0,0.0,0.0,Month-boundary stay (Feb 27 -> Mar 2),KEPT,60.0,2.5,3.0,3.0,PASS
+P9004,ADM9004,KEPT,6.0,0.25,0.0,1.0,1.0,0.0,0.0,Same-day discharge (6 hours),KEPT,6.0,0.25,0.0,1.0,PASS
+P9005,ADM9005,KEPT,11.25,0.4688,0.0,1.0,1.0,0.0,0.0,Same-day discharge (11h 15m),KEPT,11.25,0.4688,0.0,1.0,PASS
+P9006,ADM9006,KEPT,3.0,0.125,0.0,1.0,1.0,0.0,0.0,Same-day discharge with DD/MM/YYYY format,KEPT,3.0,0.125,0.0,1.0,PASS
+P9007,ADM9007,KEPT_ACTIVE,,,,,0.0,1.0,0.0,Missing discharge date (valid ACTIVE ICU stay),KEPT_ACTIVE,,,,,PASS
+P9008,ADM9008,KEPT_ACTIVE,,,,,0.0,1.0,0.0,Missing discharge date (valid ACTIVE GenMed stay),KEPT_ACTIVE,,,,,PASS
+P9009,ADM9009,QUARANTINED:MISSING_DISCHARGE_FOR_CLOSED_STAY,,,,,,,,Missing discharge date anomaly on DISCHARGED row,QUARANTINED:MISSING_DISCHARGE_FOR_CLOSED_STAY,,,,,PASS
+P9010,ADM9010,KEPT,36.0,1.5,1.0,1.0,0.0,0.0,1.0,Cross-dept transfer overlap source (end capped at Jul 11 20:00),KEPT,36.0,1.5,1.0,1.0,PASS
+P9010,ADM9011,KEPT,96.0,4.0,4.0,4.0,0.0,0.0,1.0,Cross-dept transfer overlap target (ICU),KEPT,96.0,4.0,4.0,4.0,PASS
+P9011,ADM9012,KEPT,96.0,4.0,4.0,4.0,0.0,0.0,1.0,Same-dept overlap primary stay retained,KEPT,96.0,4.0,4.0,4.0,PASS
+P9011,ADM9013,QUARANTINED:PATIENT_OVERLAP_DUPLICATE,,,,,,,,Same-dept nested duplicate overlap quarantined,QUARANTINED:PATIENT_OVERLAP_DUPLICATE,,,,,PASS
+P9012,ADM9014,KEPT,66.0,2.75,3.0,3.0,0.0,0.0,0.0,Mixed MM-DD-YYYY date format,KEPT,66.0,2.75,3.0,3.0,PASS
+P9013,ADM9015,KEPT,78.0,3.25,3.0,3.0,0.0,0.0,0.0,Mixed DD/MM/YYYY format + messy dept casing,KEPT,78.0,3.25,3.0,3.0,PASS
+P9014,ADM9016,KEPT_AND_DUP_REMOVED,60.0,2.5,3.0,3.0,0.0,0.0,0.0,Exact duplicate admission_id deduplicated,KEPT_AND_DUP_REMOVED,60.0,2.5,3.0,3.0,PASS
+P9015,ADM9017,QUARANTINED:NEGATIVE_LOS_INVERTED_DATES,,,,,,,,Inverted dates (discharge precedes admission),QUARANTINED:NEGATIVE_LOS_INVERTED_DATES,,,,,PASS
+P9016,ADM9018,KEPT,336.0,14.0,14.0,14.0,0.0,0.0,0.0,Long ICU stay crossing Oct -> Nov boundary,KEPT,336.0,14.0,14.0,14.0,PASS
+P9017,ADM9019,KEPT,12.0,0.5,1.0,1.0,0.0,0.0,0.0,Short <24h overnight stay crossing midnight,KEPT,12.0,0.5,1.0,1.0,PASS
+P9018,ADM9020,KEPT,4.0,0.1667,0.0,1.0,1.0,0.0,0.0,Non-overlapping same-day discharge before readmission,KEPT,4.0,0.1667,0.0,1.0,PASS
+P9018,ADM9021,KEPT,72.0,3.0,3.0,3.0,0.0,0.0,0.0,"Same-day evening readmission (6h gap, non-overlapping)",KEPT,72.0,3.0,3.0,3.0,PASS
+P9019,ADM9022,KEPT,114.0,4.75,5.0,5.0,0.0,0.0,0.0,Holiday peak-load inpatient stay,KEPT,114.0,4.75,5.0,5.0,PASS
+P9020,ADM9023,KEPT,12.0,0.5,0.0,1.0,1.0,0.0,0.0,Year-end same-day discharge on cutoff date,KEPT,12.0,0.5,0.0,1.0,PASS

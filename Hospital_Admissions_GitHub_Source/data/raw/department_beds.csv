@@ -1,0 +1,7 @@
+department_id,department_name,service_line,total_beds,target_occupancy_pct,peak_threshold_pct
+DEPT_ICU,Intensive Care Unit,Critical Care,20,85.0,90.0
+DEPT_CARD,Cardiology,Specialty Medicine,30,85.0,90.0
+DEPT_ORTH,Orthopedics,Surgical,25,85.0,90.0
+DEPT_GENM,General Medicine,Internal Medicine,45,85.0,90.0
+DEPT_PEDS,Pediatrics,Maternal & Child,20,85.0,90.0
+DEPT_EMER,Emergency Observation,Acute Care,15,85.0,90.0
